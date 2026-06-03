@@ -1,0 +1,15 @@
+{
+  "name": "souveno-guard",
+  "version": "1.0.0",
+  "description": "High-Performance Edge Shielding & Content Souvenoty Landing Site",
+  "private": true,
+  "scripts": {
+    "start": "npx serve -s .",
+    "login": "npm run netlify -- login",
+    "deploy": "npx netlify deploy --dir=. --prod"
+  },
+  "devDependencies": {
+    "netlify-cli": "^17.25.0",
+    "serve": "^14.2.3"
+  }
+}
