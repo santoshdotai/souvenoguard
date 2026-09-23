@@ -9,7 +9,7 @@ A SwiftUI app for LiDAR iPhones and iPads (tested target: iPhone 14 Pro Max). It
    xcode-select --install          # if Xcode command line tools are missing
    brew install xcodegen eigen      # https://brew.sh if brew is missing
    ```
-   You also need Xcode 15 or newer from the App Store.
+   You also need **Xcode 16 or newer** from the App Store (the generated project uses the Xcode 16 format).
 2. **Get the code:**
    ```
    git clone https://github.com/santoshdotai/souvenoguard.git

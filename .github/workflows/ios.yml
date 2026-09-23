@@ -9,10 +9,12 @@ on:
 
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      - name: Show Xcode version
+        run: xcodebuild -version
       - name: Install XcodeGen and Eigen
         run: brew install xcodegen eigen
       - name: Generate Xcode project
