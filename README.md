@@ -2,7 +2,7 @@
 
 An offline indoor measurement app that turns a guided phone scan into a dimensioned floor plan. It covers a single room up to a full floor of 1,00,000 sq ft. Every number it shows carries a confidence value. Values below the confidence gate are never shown as final; the app asks for a rescan instead.
 
-**Status: Phase 1 of 6 (§9 delivery order).** The shared C++ geometry core and its synthetic test harness are done. There is no mobile app yet.
+**Status: Phase 2 of 6 in progress (§9 delivery order).** Phase 1, the shared C++ geometry core and its synthetic test harness, is done. The Phase 2 iOS app (LiDAR iPhones) is written and compiled in CI, but it has not yet been run on a device. See [ios/README.md](ios/README.md) to run it.
 
 > No accuracy claim is made anywhere yet. Synthetic results show the pipeline is self-consistent under *assumed* sensor error models. Real-world accuracy has to come from the §8 ground-truth campaign. See [docs/PHYSICS_NOTES.md](docs/PHYSICS_NOTES.md).
 
@@ -11,6 +11,8 @@ An offline indoor measurement app that turns a guided phone scan into a dimensio
 | path | contents |
 |---|---|
 | `core/` | C++17 geometry core (Eigen only): plane extraction, floor-plan extraction, uncertainty and confidence gate, SE(2) pose graph, zone planner, multi-zone merge, validation, exports |
+| `core/capi/` | Plain C API over the core, used by the iOS app (and later Android via JNI) |
+| `ios/` | Phase 2 SwiftUI app: ARKit LiDAR capture, guided scan, verification, dimensioned plan, PDF/DXF/SVG/JSON export, Accuracy Test Mode |
 | `docs/ARCHITECTURE.md` | module map mapped to spec sections |
 | `docs/PHYSICS_NOTES.md` | where the spec and physics disagree, with evidence |
 | `docs/PHASE1_REPORT.md` | §8-style results for Phase 1 (synthetic) |

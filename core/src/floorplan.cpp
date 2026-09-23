@@ -201,6 +201,7 @@ bool FloorPlanExtractor::build(const PointCloud& cloud, PlanModel* model, std::s
       }
     }
   }
+  model->prior_scale_sigma = model->scale_sigma;
   std::vector<Plane3> planes = extract_planes(pts, cand, rp);
   if (planes.empty()) {
     *error = "No planar surfaces found - scan again with walls in view.";
@@ -890,9 +891,10 @@ FloorPlan FloorPlanExtractor::apply_verification(PlanModel* model, int wall_inde
   const double new_sigma =
       std::sqrt(std::pow(sigma_m / measured_m, 2) + std::pow(sg / Lest, 2));
 
-  // Consistency with the pre-verification scale prior.
-  const double prior_sigma = std::hypot(model->scale_sigma, sg / Lest);
-  const double disagreement = new_scale - model->scale;
+  // Consistency with the scan's own scale (1.0 +/- prior), not with any
+  // earlier verification, so a mistyped first entry can be corrected.
+  const double prior_sigma = std::hypot(model->prior_scale_sigma, sg / Lest);
+  const double disagreement = new_scale - 1.0;
   model->warnings.erase(std::remove_if(model->warnings.begin(), model->warnings.end(),
                                        [](const std::string& w) { return w.rfind("Verification", 0) == 0; }),
                         model->warnings.end());

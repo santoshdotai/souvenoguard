@@ -127,6 +127,7 @@ struct PlanModel {
   bool has_ceiling = false;
   double scale = 1.0;
   double scale_sigma = 0.0;
+  double prior_scale_sigma = 0.0;   // scan-only scale uncertainty (before any verification)
   bool verification_inconsistent = false;
   double measured_point_sigma = 0;  // robust estimate from the dominant plane
   double noise_inflation = 1.0;     // applied to systematic terms

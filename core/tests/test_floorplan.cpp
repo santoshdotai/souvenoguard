@@ -177,6 +177,14 @@ TEST(inconsistent_verification_flagged) {
   FloorPlan q = ex.apply_verification(&m, 0, p.walls[0].length * 1.05, 0.0015);
   CHECK(!q.all_final);
   for (const auto& w : q.walls) CHECK(!w.gate.is_final);
+  // Correcting the typo must be accepted (compared with the scan, not the typo).
+  GroundTruth gt;
+  CHECK(ground_truth_from_polygon(p, sample.gt_polygon, spec.ceiling, &gt));
+  FloorPlan fixed = ex.apply_verification(&m, 0, gt.wall_lengths[0], 0.0015);
+  int final_walls = 0;
+  for (const auto& w : fixed.walls) final_walls += w.gate.is_final;
+  CHECK(final_walls > 0);
+  for (const auto& w : fixed.warnings) CHECK(w.rfind("Verification differs", 0) != 0);
 }
 
 TEST(missing_wall_is_not_final) {

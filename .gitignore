@@ -3,3 +3,7 @@ build/
 bench_out/
 *.o
 .DS_Store
+ios/MeasurePro.xcodeproj/
+ios/build.log
+DerivedData/
+xcuserdata/

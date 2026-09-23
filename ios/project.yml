@@ -1,0 +1,46 @@
+# XcodeGen spec. On the Mac:  brew install xcodegen eigen && cd ios && xcodegen
+name: MeasurePro
+options:
+  bundleIdPrefix: com.souveno
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    CLANG_CXX_LIBRARY: "libc++"
+    GCC_OPTIMIZATION_LEVEL: "s"          # the geometry core is slow unoptimised, even in Debug
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  MeasurePro:
+    type: application
+    platform: iOS
+    sources:
+      - path: MeasurePro
+      - path: ../core/src
+        group: Core-CPP
+        excludes:
+          - "synthetic.cpp"
+      - path: ../core/capi
+        group: Core-CPP
+    dependencies:
+      - sdk: libsqlite3.tbd
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.souveno.measurepro
+        PRODUCT_NAME: MeasurePro
+        INFOPLIST_FILE: MeasurePro/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_OBJC_BRIDGING_HEADER: MeasurePro/MeasurePro-Bridging-Header.h
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/../core/include"
+          - "$(SRCROOT)/../core/capi"
+          - "$(SRCROOT)/ThirdParty/eigen"
+          - "/opt/homebrew/include/eigen3"
+          - "/usr/local/include/eigen3"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_BITCODE: NO
+        GCC_WARN_INHIBIT_ALL_WARNINGS: NO

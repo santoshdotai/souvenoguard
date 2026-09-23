@@ -1,0 +1,33 @@
+name: ios
+
+on:
+  push:
+    paths: ["ios/**", "core/**", ".github/workflows/ios.yml"]
+  pull_request:
+    paths: ["ios/**", "core/**", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen and Eigen
+        run: brew install xcodegen eigen
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen
+      - name: Build for iPhone (unsigned, compile check only)
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild -project MeasurePro.xcodeproj -scheme MeasurePro \
+            -configuration Debug -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build 2>&1 | tee build.log | \
+            grep -E "error:|warning: .*\.swift|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+      - name: Show compiler errors
+        if: failure()
+        working-directory: ios
+        run: grep -E "error:" -A3 build.log | head -200 || true

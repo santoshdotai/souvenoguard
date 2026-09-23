@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(measurepro_core VERSION 0.1.0 LANGUAGES CXX)
+project(measurepro_core VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -22,8 +22,9 @@ add_library(measurepro
   src/synthetic.cpp
   src/validation.cpp
   src/export.cpp
+  capi/measurepro_c.cpp
 )
-target_include_directories(measurepro PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_include_directories(measurepro PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include ${CMAKE_CURRENT_SOURCE_DIR}/capi)
 target_link_libraries(measurepro PUBLIC Eigen3::Eigen)
 target_compile_options(measurepro PRIVATE -Wall -Wextra -Wpedantic)
 
@@ -32,13 +33,17 @@ option(MEASUREPRO_BUILD_TOOLS "Build synthetic benchmark tool" ON)
 
 if(MEASUREPRO_BUILD_TESTS)
   enable_testing()
-  set(MP_TESTS gate plane_fit floorplan pose_graph zones floor_merge validation export)
+  set(MP_TESTS gate plane_fit floorplan pose_graph zones floor_merge validation export capi)
   foreach(t ${MP_TESTS})
     add_executable(test_${t} tests/test_${t}.cpp)
     target_link_libraries(test_${t} PRIVATE measurepro)
     target_compile_options(test_${t} PRIVATE -Wall -Wextra)
     add_test(NAME ${t} COMMAND test_${t})
   endforeach()
+  add_executable(test_capi_c tests/test_capi_c.c)
+  target_link_libraries(test_capi_c PRIVATE measurepro)
+  set_target_properties(test_capi_c PROPERTIES LINKER_LANGUAGE CXX)
+  add_test(NAME capi_c COMMAND test_capi_c)
 endif()
 
 if(MEASUREPRO_BUILD_TOOLS)
