@@ -1,0 +1,27 @@
+name: core
+
+on:
+  push:
+    paths: ["core/**", ".github/workflows/core.yml"]
+  pull_request:
+    paths: ["core/**", ".github/workflows/core.yml"]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libeigen3-dev cmake g++
+      - name: Configure
+        run: cmake -S core -B core/build -DCMAKE_BUILD_TYPE=Release
+      - name: Build
+        run: cmake --build core/build -j
+      - name: Unit tests
+        run: ctest --test-dir core/build --output-on-failure
+      - name: Synthetic benchmark (smoke)
+        run: core/build/mp_bench --seeds 1 --floor-seeds 1 --out bench_out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-benchmark
+          path: bench_out/

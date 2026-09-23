@@ -1,0 +1,5 @@
+core/build/
+build/
+bench_out/
+*.o
+.DS_Store
